@@ -3,27 +3,103 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chiahua Tsai｜機器學習作品集</title>
+<title>蔡家華 Chiahua Tsai｜機器學習作品集</title>
 <style>
 :root{--bg:#f4f5f0;--paper:#fff;--ink:#182a29;--muted:#556663;--line:#dce3dc;--green:#245c50;--accent:#e0efdf;--warm:#f5ead6}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Noto Sans TC","Microsoft JhengHei",sans-serif}a{color:inherit}a:focus-visible{outline:3px solid #d99038;outline-offset:4px}header{border-bottom:1px solid var(--line);background:var(--bg)}nav{max-width:1120px;margin:auto;padding:19px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:800;letter-spacing:.03em;text-decoration:none}.navlinks{display:flex;gap:24px;font-size:14px;font-weight:600;flex-wrap:wrap}.navlinks a{text-decoration:none}.navlinks a:hover{color:var(--green);text-decoration:underline}main{max-width:1120px;margin:auto;padding:34px 28px 60px}.hero{background:var(--green);color:#fff;border-radius:24px;padding:54px;display:grid;grid-template-columns:1.6fr 1fr;gap:36px;align-items:center}.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#dbecd6}.hero h1{font-size:clamp(32px,5vw,60px);margin:5px 0 12px;line-height:1.15;letter-spacing:-.04em}.hero p{max-width:590px;color:#e2ede7;margin:0 0 24px}.buttons{display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-block;background:#f2f5e9;color:#214b41;border-radius:8px;padding:10px 17px;font-weight:750;text-decoration:none;font-size:14px}.btn.secondary{background:transparent;color:#fff;border:1px solid #9ec2b4}.hero-aside{border-left:1px solid #8cb1a4;padding-left:28px}.hero-aside strong{font-size:57px;line-height:1.1;display:block}.hero-aside span{display:block;color:#e0ece6}.hero-aside .name{font-weight:700;color:white;margin-top:20px}.section{margin-top:50px;scroll-margin:20px}.heading{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:20px}.heading h2{font-size:29px;line-height:1.2;margin:0}.heading p{font-size:14px;color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.project{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:24px;display:flex;flex-direction:column;min-height:242px}.project:hover{border-color:#9cb5a5}.type{font-size:12px;color:var(--green);font-weight:750;letter-spacing:.05em}.project h3{font-size:21px;line-height:1.35;margin:12px 0 7px}.project p{font-size:14px;color:var(--muted);margin:0 0 18px}.project a{font-size:14px;color:var(--green);font-weight:700;text-decoration:none;margin-top:auto;align-self:flex-start;border-bottom:1px solid #87a59c;padding-bottom:2px}.project a:hover{text-decoration:underline}.project.featured{background:#e5efe4}.about{display:grid;grid-template-columns:1fr 1fr;gap:18px}.panel{border:1px solid var(--line);background:white;padding:27px;border-radius:15px}.panel h3{font-size:19px;margin:0 0 8px}.panel p{margin:0 0 15px;color:var(--muted)}.tags{display:flex;gap:8px;flex-wrap:wrap}.tag{background:var(--accent);color:var(--green);padding:5px 10px;border-radius:7px;font-size:13px;font-weight:650}.research{background:var(--warm);border:1px solid #e7dcc4;border-radius:15px;padding:28px}.research h3{font-size:21px;margin:0 0 6px}.research p{margin:0;color:#625a48}.research .status{display:inline-block;color:#735629;font-size:13px;font-weight:700;margin-top:14px}footer{border-top:1px solid var(--line);padding:20px 28px;text-align:center;color:var(--muted);font-size:13px}footer a{color:var(--green)}
 @media(max-width:820px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:36px;grid-template-columns:1fr}.hero-aside{border-left:none;border-top:1px solid #8cb1a4;padding:20px 0 0}.hero-aside strong{font-size:40px}}@media(max-width:540px){main{padding:18px 16px 40px}nav{padding:14px 16px;align-items:flex-start;flex-direction:column;gap:8px}.navlinks{gap:16px}.hero{padding:28px}.grid,.about{grid-template-columns:1fr}.heading{align-items:start;flex-direction:column;gap:6px}.project{min-height:0}.section{margin-top:34px}}
+
+.detail{background:white;border:1px solid var(--line);border-radius:15px;margin:0 0 15px;scroll-margin:20px}
+.detail summary{padding:20px 24px;cursor:pointer;font-weight:750;font-size:18px;color:var(--green)}
+.detail[open] summary{border-bottom:1px solid var(--line)}
+.detail-body{padding:20px 24px 24px}
+.detail-body h3{font-size:15px;margin:16px 0 5px;color:var(--green)}
+.detail-body p{margin:0 0 9px;color:var(--muted);font-size:15px}
+.detail-body h3:first-child{margin-top:0}
+.detail-body a{color:var(--green);font-weight:650}
+.results{overflow-x:auto;margin:14px 0}
+.results table{width:100%;min-width:350px;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.results th,.results td{padding:10px;border-bottom:1px solid var(--line);text-align:right}
+.results th:first-child,.results td:first-child{text-align:left}
+.results th{background:var(--accent);color:var(--green)}
+.results tr.best{background:#f2f7ed}
+.project .detail-link{margin-top:0;margin-bottom:7px}
 </style>
 </head>
 <body>
 <header><nav aria-label="網站導覽"><a class="brand" href="#">CHIAHUA / ML</a><div class="navlinks"><a href="#about">關於我</a><a href="#projects">課程作品</a><a href="#independent">自主分析</a><a href="https://github.com/chiahua12/Machine-Learning">GitHub ↗</a></div></nav></header>
 <main>
-<section class="hero"><div><div class="eyebrow">Machine Learning Portfolio · 115-1</div><h1>我的機器學習<br>學習歷程</h1><p>從統計分析出發，透過機器學習與深度學習的實作，探索不同資料、模型與分析方法之間的關係。</p><div class="buttons"><a class="btn" href="#projects">瀏覽課程作品</a><a class="btn secondary" href="#about">數位簡歷</a></div></div><div class="hero-aside"><strong>07</strong><span>已上傳的課程作業</span><span class="name">Chiahua Tsai</span><span>輔仁大學・統計資訊學系</span></div></section>
-<section id="about" class="section"><div class="heading"><h2>關於我</h2><p>個人簡介與學習方向</p></div><div class="about"><article class="panel"><h3>數位簡歷</h3><p>我就讀於輔仁大學統計資訊學系，對統計方法、資料分析與機器學習有興趣。希望透過實際操作與比較模型表現，建立從資料整理到結果解讀的完整分析能力。</p><a href="https://github.com/chiahua12">GitHub 個人頁面 ↗</a></article><article class="panel"><h3>課程學習技能</h3><div class="tags"><span class="tag">R</span><span class="tag">Python / Colab</span><span class="tag">資料視覺化</span><span class="tag">分類與迴歸</span><span class="tag">深度學習</span><span class="tag">時間序列</span><span class="tag">GitHub</span></div></article></div></section>
-<section id="projects" class="section"><div class="heading"><h2>課程作品</h2><p>作業紀錄、程式與成果</p></div><div class="grid">
-<article class="project"><span class="type">W6 · DATA VISUALIZATION</span><h3>資料視覺化</h3><p>透過圖表整理與探索資料，理解變數分布及資料之間的關係。</p><a href="https://github.com/chiahua12/Machine-Learning/tree/main/W6-Visualization">查看作業檔案 ↗</a></article>
-<article class="project featured"><span class="type">MIDTERM · CLASSIFICATION</span><h3>乳癌良惡性分類</h3><p>以 LDA、QDA 與 SVM 探討分類模型的差異與預測表現。</p><a href="https://github.com/chiahua12/Machine-Learning/tree/main/LDA%20and%20SVM(Midterm)">查看期中報告與程式 ↗</a></article>
-<article class="project"><span class="type">W10 · REGRESSION</span><h3>棒球資料分析</h3><p>以棒球資料進行資料前處理與迴歸樹等預測方法的實作。</p><a href="https://github.com/chiahua12/Machine-Learning/tree/main/W10-baseball">查看作業檔案 ↗</a></article>
-<article class="project"><span class="type">W11 · ANN</span><h3>糖尿病病程進展預測</h3><p>使用類神經網路探索生理特徵與糖尿病病程進展的關係。</p><a href="https://github.com/chiahua12/Machine-Learning/tree/main/W11-ANN">查看作業檔案 ↗</a></article>
-<article class="project"><span class="type">W12 · RNN</span><h3>遞迴神經網路</h3><p>學習序列資料的建模方式，理解模型如何利用前後時間步的資訊。</p><a href="https://github.com/chiahua12/Machine-Learning/tree/main/W12-RNN">查看作業檔案 ↗</a></article>
-<article class="project"><span class="type">W14 · CNN</span><h3>卷積神經網路</h3><p>透過濾鏡與迷你訓練實作，理解卷積運算、影像特徵擷取及辨識。</p><a href="https://github.com/chiahua12/Machine-Learning/tree/main/W14-CNN">查看作業檔案 ↗</a></article>
-<article class="project"><span class="type">W15 · TIME SERIES</span><h3>時間序列與 RNN</h3><p>探索傳統時間序列與遞迴神經網路在序列預測問題中的應用。</p><a href="https://github.com/chiahua12/Machine-Learning/tree/main/W15-RNN%26Time%20Series">查看作業檔案 ↗</a></article>
+<section class="hero"><div><div class="eyebrow">Machine Learning Portfolio · 115-1</div><h1>我的機器學習<br>學習歷程</h1><p>從統計分析出發，透過機器學習與深度學習的實作，探索不同資料、模型與分析方法之間的關係。</p><div class="buttons"><a class="btn" href="#projects">瀏覽課程作品</a><a class="btn secondary" href="#about">數位簡歷</a></div></div><div class="hero-aside"><strong>07</strong><span>已上傳的課程作業</span><span class="name">蔡家華 Chiahua Tsai</span><span>輔仁大學・統計資訊學系</span></div></section>
+<section id="about" class="section"><div class="heading"><h2>關於我</h2><p>個人簡介與學習方向</p></div><div class="about"><article class="panel"><h3>數位簡歷</h3><p>我就讀於輔仁大學統計資訊學系，對資料科學和統計建模有興趣。這學期透過 R 與 Python 實作分類、迴歸、類神經網路及時間序列模型。我特別想理解不同模型在相同資料上的表現差異，以及前處理、參數與評估指標如何影響分析結論。</p><a href="https://github.com/chiahua12">GitHub 個人頁面 ↗</a></article><article class="panel"><h3>課程學習技能</h3><div class="tags"><span class="tag">R</span><span class="tag">Python / Colab</span><span class="tag">資料視覺化</span><span class="tag">分類與迴歸</span><span class="tag">深度學習</span><span class="tag">時間序列</span><span class="tag">GitHub</span></div></article></div></section>
+<section id="projects" class="section"><div class="heading"><h2>課程作品</h2><p>分析摘要、方法與實作成果</p></div><div class="grid">
+<article class="project"><span class="type">W6 · DATA VISUALIZATION</span><h3>資料視覺化</h3><p>從資料分布、變數關係與圖表呈現出發，練習探索性資料分析。</p><a class="detail-link" href="#w6">閱讀分析摘要 →</a><a href="https://github.com/chiahua12/Machine-Learning/tree/main/W6-Visualization">查看作業檔案 ↗</a></article>
+<article class="project featured"><span class="type">MIDTERM · CLASSIFICATION</span><h3>乳癌良惡性分類</h3><p>以 PCA 降維後比較四種分類模型；測試集準確率皆為 98.26%，但漏判數不同。</p><a class="detail-link" href="#midterm">閱讀分析摘要 →</a><a href="https://github.com/chiahua12/Machine-Learning/tree/main/LDA%20and%20SVM(Midterm)">查看期中報告與程式 ↗</a></article>
+<article class="project"><span class="type">W10 · REGRESSION</span><h3>棒球資料分析</h3><p>以棒球選手資料與迴歸樹探索薪資預測、類別變數與變數重要性。</p><a class="detail-link" href="#w10">閱讀分析摘要 →</a><a href="https://github.com/chiahua12/Machine-Learning/tree/main/W10-baseball">查看作業檔案 ↗</a></article>
+<article class="project"><span class="type">W11 · ANN</span><h3>糖尿病病程進展預測</h3><p>比較多元線性迴歸與 ANN，透過驗證集選擇隱藏層神經元數。</p><a class="detail-link" href="#w11">閱讀分析摘要 →</a><a href="https://github.com/chiahua12/Machine-Learning/tree/main/W11-ANN">查看作業檔案 ↗</a></article>
+<article class="project"><span class="type">W12 · RNN</span><h3>遞迴神經網路</h3><p>使用模擬血糖序列預測 30 分鐘後讀值；GRU 在本次固定設定下的 RMSE 為 11.40 mg/dL。</p><a class="detail-link" href="#w12">閱讀分析摘要 →</a><a href="https://github.com/chiahua12/Machine-Learning/tree/main/W12-RNN">查看作業檔案 ↗</a></article>
+<article class="project"><span class="type">W14 · CNN</span><h3>卷積神經網路</h3><p>透過濾鏡與迷你訓練實作，理解卷積運算、影像特徵擷取及辨識。</p><a class="detail-link" href="#w14">閱讀分析摘要 →</a><a href="https://github.com/chiahua12/Machine-Learning/tree/main/W14-CNN">查看作業檔案 ↗</a></article>
+<article class="project"><span class="type">W15 · TIME SERIES</span><h3>時間序列與 RNN</h3><p>以 Mauna Loa 大氣 CO₂ 月平均序列練習 STL、SARIMA 與 LSTM 預測比較。</p><a class="detail-link" href="#w15">閱讀分析摘要 →</a><a href="https://github.com/chiahua12/Machine-Learning/tree/main/W15-RNN%26Time%20Series">查看作業檔案 ↗</a></article>
 </div></section>
+
+<section class="section" id="analysis"><div class="heading"><h2>分析成果與學習紀錄</h2><p>展開各單元，查看問題、方法與解讀</p></div>
+<details id="w6" class="detail"><summary>W6｜資料視覺化</summary><div class="detail-body">
+<h3>學習目標</h3><p>探索性資料分析是建立模型前的重要步驟。藉由圖表理解分布、變數關係與可能的極端值，協助判斷後續分析方向。</p>
+<h3>方法重點</h3><p>依資料型態與問題選擇合適圖表；圖形應具有清楚的標題、座標軸與單位，並搭配文字說明。</p>
+<p><a href="https://github.com/chiahua12/Machine-Learning/tree/main/W6-Visualization">查看作業與原始圖表 ↗</a></p>
+</div></details>
+<details id="midterm" class="detail"><summary>期中｜乳癌分類模型比較</summary><div class="detail-body">
+<h3>問題與資料</h3><p>使用公開 Wisconsin Diagnostic Breast Cancer 資料，根據 30 項細胞核影像量化特徵分類良性與惡性。共 569 筆（良性 357，惡性 212），無缺失值。以分層方式切分 454 筆訓練資料、115 筆測試資料。</p>
+<h3>實作方法</h3><p>先以訓練集估計標準化與 PCA 轉換，取前 5 個主成分（累積解釋變異 84.54%），再比較 LDA、QDA、Linear SVM 與 RBF SVM。測試資料不參與前處理參數估計。</p>
+<h3>測試集模型比較</h3>
+<div class="results"><table><thead><tr><th>模型</th><th>Accuracy</th><th>Sensitivity</th><th>Specificity</th><th>FN</th></tr></thead><tbody>
+<tr><td>LDA</td><td>98.26%</td><td>95.3%</td><td>100%</td><td>2</td></tr>
+<tr class="best"><td>QDA</td><td>98.26%</td><td>97.7%</td><td>98.6%</td><td>1</td></tr>
+<tr class="best"><td>Linear SVM</td><td>98.26%</td><td>97.7%</td><td>98.6%</td><td>1</td></tr>
+<tr><td>RBF SVM</td><td>98.26%</td><td>95.3%</td><td>100%</td><td>2</td></tr>
+</tbody></table></div>
+<h3>結果解讀與限制</h3><p>四種模型均正確分類 113/115 筆，僅看準確率無法區分模型；QDA 與 Linear SVM 各少一筆惡性漏判。單次切分、未作 SVM 交叉驗證調參及缺乏外部驗證，限制了結論的普遍性。本實作僅供教學，不是臨床診斷工具。</p>
+<p><a href="https://github.com/chiahua12/Machine-Learning/tree/main/LDA%20and%20SVM(Midterm)">查看完整期中報告與程式 ↗</a> ・ <a href="https://archive.ics.uci.edu/dataset/17/breast-cancer-wisconsin-diagnostic">資料來源 UCI ↗</a></p>
+</div></details>
+<details id="w10" class="detail"><summary>W10｜棒球資料與迴歸樹</summary><div class="detail-body">
+<h3>問題與資料</h3><p>運用棒球選手的打擊、出賽、守備及球隊相關變數，探索對數薪資（Logsalary）的預測。</p>
+<h3>實作方法</h3><p>使用 R 的 rpart 建立迴歸樹，以節點分割描述可能的非線性關係，觀察變數重要性、加入球隊與守備位置等類別變數的影響。</p>
+<h3>評估方向</h3><p>以 MSE 與觀測值、預測值的比較檢視預測誤差；需確保模型只使用訓練資料擬合，且測試資料的類別水準能被模型處理。</p>
+<p><a href="https://github.com/chiahua12/Machine-Learning/tree/main/W10-baseball">查看原始程式與作業 ↗</a></p>
+</div></details>
+<details id="w11" class="detail"><summary>W11｜糖尿病病程進展：線性迴歸與 ANN</summary><div class="detail-body">
+<h3>問題與資料</h3><p>以年齡、性別、BMI、血壓及六項生理測量特徵，預測連續型糖尿病病程進展分數。</p>
+<h3>模型建立與驗證</h3><p>將資料切成 60% 訓練、20% 驗證與20% 測試集。以多元線性迴歸為基準，ANN 分別使用 3、6、10 個隱藏神經元，根據驗證 RMSE 選擇規模，再合併訓練與驗證資料重訓。標準化參數不使用測試資料估計。</p>
+<h3>評估方向</h3><p>以 RMSE、MAE、測試 R²、觀測值對預測值與殘差圖比較模型。模型更複雜不保證泛化能力更好，必須以同一測試集公平比較。</p>
+<p><a href="https://github.com/chiahua12/Machine-Learning/tree/main/W11-ANN">查看 R 程式與輸出資料 ↗</a></p>
+</div></details>
+<details id="w12" class="detail"><summary>W12｜遞迴神經網路與模擬血糖預測</summary><div class="detail-body">
+<h3>問題與資料</h3><p>使用教學用連續血糖監測模擬序列（14 天，每 5 分鐘一筆，共 4,032 筆），以過去 2 小時資料預測 30 分鐘後的血糖。這不是真實病人資料。</p>
+<h3>模型比較（固定回看 2 小時、預測 30 分鐘）</h3>
+<div class="results"><table><thead><tr><th>模型</th><th>RMSE (mg/dL)</th><th>MAE (mg/dL)</th><th>參數數</th></tr></thead><tbody>
+<tr><td>Naive</td><td>13.98</td><td>9.99</td><td>0</td></tr>
+<tr><td>SimpleRNN</td><td>12.02</td><td>8.21</td><td>1,121</td></tr>
+<tr class="best"><td>GRU</td><td>11.40</td><td>7.72</td><td>3,393</td></tr>
+<tr><td>LSTM</td><td>12.40</td><td>8.23</td><td>4,385</td></tr>
+</tbody></table></div>
+<h3>結果解讀與反思</h3><p>在相同設定下 GRU 的 RMSE 比 Naive 少 2.58 mg/dL。回看長度實驗中，LSTM 回看 1、2、3 小時的 RMSE 分別為 11.24、12.40、13.69 mg/dL，顯示視窗較長不一定更好。預測距離由 30 分鐘延長到 60 分鐘後，LSTM 的 RMSE 也從 12.40 增加至 19.90 mg/dL。這些結論限於本次模擬實驗。</p>
+<p><a href="https://github.com/chiahua12/Machine-Learning/tree/main/W12-RNN">查看 Jupyter Notebook 與報告 ↗</a></p>
+</div></details>
+<details id="w14" class="detail"><summary>W14｜CNN 卷積神經網路</summary><div class="detail-body">
+<h3>問題與方法</h3><p>透過 3×3 濾鏡理解卷積如何擷取影像的邊緣、方向與輪廓等局部特徵。課程任務卡提供不同濾鏡的設計挑戰，並透過影像辨識的迷你訓練理解特徵如何被模型學習。</p>
+<h3>學習重點</h3><p>比較套用濾鏡前後的影像，以及卷積層逐層提取特徵的過程。模型在不同拍攝條件、角度與背景下的泛化能力仍需另外驗證。</p>
+<p><a href="https://github.com/chiahua12/Machine-Learning/tree/main/W14-CNN">查看濾鏡實作與程式 ↗</a></p>
+</div></details>
+<details id="w15" class="detail"><summary>W15｜傳統時間序列與 RNN</summary><div class="detail-body">
+<h3>問題與資料</h3><p>課程使用夏威夷 Mauna Loa 觀測站 1958–2001 年的 CO₂ 資料，轉成月平均序列，以線性內插處理缺值，探討長期趨勢與 12 個月季節性。</p>
+<h3>實作方法</h3><p>以 STL 分解、ACF、自相關與定態性分析理解序列；透過基準預測、SARIMA 與 LSTM，比較不同模型在同一測試期的表現。課程範例保留最後 60 個月作為測試期。</p>
+<h3>學習重點</h3><p>時間序列須維護資料的時間順序，不可任意打亂訓練與測試資料。比較模型時應統一預測區間及誤差指標，不能只因模型較複雜就認定較準確。</p>
+<p><a href="https://github.com/chiahua12/Machine-Learning/tree/main/W15-RNN%26Time%20Series">查看課堂作業與分析程式 ↗</a></p>
+</div></details>
+</section>
 <section id="independent" class="section"><div class="heading"><h2>自主資料分析</h2></div><article class="research"><h3>乳癌分類模型延伸比較（規劃中）</h3><p>預計延伸期中使用的乳癌資料，新增分類模型，在相同的資料切分與評估條件下比較表現，探討不同模型的優點、限制與適用情境。</p><span class="status">尚待完成實驗與成果整理</span></article></section>
 </main><footer>Chiahua Tsai · Machine Learning Portfolio · <a href="https://github.com/chiahua12/Machine-Learning">原始作業儲存庫</a></footer>
+<script>
+function openDetail(){const id=location.hash.slice(1);const target=document.getElementById(id);if(target&&target.tagName==='DETAILS'){target.open=true;target.scrollIntoView({block:'start'})}}
+window.addEventListener('hashchange',openDetail);window.addEventListener('DOMContentLoaded',openDetail);
+</script>
 </body></html>
