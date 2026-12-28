@@ -1,0 +1,51 @@
+WDBC breast cancer classification - independent project
+Data source: UCI Breast Cancer Wisconsin (Diagnostic)
+Sample size: 569  Train: 454  Test: 115 
+First five PC variance (%): 84.54 
+        B   M
+Train 285 169
+Test   72  43
+         Model Accuracy Sensitivity Specificity Precision     F1
+           LDA   0.9826      0.9535      1.0000    1.0000 0.9762
+           QDA   0.9826      0.9767      0.9861    0.9767 0.9767
+    Linear_SVM   0.9826      0.9767      0.9861    0.9767 0.9767
+       RBF_SVM   0.9826      0.9535      1.0000    1.0000 0.9762
+ Decision_Tree   0.9478      0.9535      0.9444    0.9111 0.9318
+ Random_Forest   0.9913      0.9767      1.0000    1.0000 0.9882
+           ANN   0.9826      0.9535      1.0000    1.0000 0.9762
+    AUC TN FP FN TP
+ 0.9990 72  0  2 41
+ 0.9981 71  1  1 42
+ 0.9977 71  1  1 42
+ 0.9974 72  0  2 41
+ 0.9832 68  4  2 41
+ 0.9955 72  0  1 42
+ 0.9952 72  0  2 41
+
+Fixed model settings: SVM cost=1, RBF gamma=0.2; tree cp=0.01; RF ntree=500 mtry=2; ANN size=5 decay=0.01.
+ANN convergence: 0 (0 indicates convergence)
+Limitations: one stratified split, fixed settings without tuning, no external validation; not a clinical diagnostic model.
+The same prior test split was reused for comparison; this is an exploratory extension, not independent confirmation.
+R version 4.5.1 (2025-06-13)
+Platform: aarch64-apple-darwin20
+Running under: macOS Tahoe 26.6.2
+
+Matrix products: default
+BLAS:   /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libBLAS.dylib 
+LAPACK: /Library/Frameworks/R.framework/Versions/4.5-arm64/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.1
+
+locale:
+[1] en_US.UTF-8/en_US.UTF-8/en_US.UTF-8/C/en_US.UTF-8/en_US.UTF-8
+
+time zone: Asia/Taipei
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods  
+[7] base     
+
+loaded via a namespace (and not attached):
+ [1] MASS_7.3-65          compiler_4.5.1       class_7.3-23        
+ [4] tools_4.5.1          nnet_7.3-20          proxy_0.4-29        
+ [7] rstudioapi_0.17.1    rpart_4.1.24         randomForest_4.7-1.2
+[10] e1071_1.7-17        

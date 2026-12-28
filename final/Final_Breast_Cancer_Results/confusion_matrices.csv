@@ -1,0 +1,8 @@
+"Model","TN","FP","FN","TP"
+"LDA",72,0,2,41
+"QDA",71,1,1,42
+"Linear_SVM",71,1,1,42
+"RBF_SVM",72,0,2,41
+"Decision_Tree",68,4,2,41
+"Random_Forest",72,0,1,42
+"ANN",72,0,2,41
